@@ -1,0 +1,60 @@
+///This is an AsymptoticVisualizer.
+It calculates how fast the function grows , it compares it with standard complexity classes  and finds which class it beleongs to(big-0,omega,theta)
+
+Coding Language- python
+
+///Following libraries are usedin this project:-
+-streamlit: for the web app
+-numpy: for numerical calculations
+-sympy for symbolic math and simplifications
+-plotly for interactive plotting of the graph
+-math and scipy.special for math functions like factorial
+
+///Logic used- f
+for every g(n) in my BASIS list, I calculate the limit:
+n→∞lim f(n)/g(n)​
+using SymPy.
+
+If:
+the limit → 0 → f(n) grows slower
+the limit → constant → both grow at the same rate
+the limit → ∞ → f(n) grows faster
+This is how I find which complexity class (g(n)) matches the user’s function.As a backup,If SymPy can’t calculate it (for example, factorials or big functions), I also check the ratio numerically for large n.(for more accuracy)
+
+I made a helper function to interpret the limit:
+If limit = 0 → o(g)
+If limit = finite constant → theta(g)
+If limit = ∞ → omega(g)
+If Θ is found, it means that’s the correct asymptotic class (both f and g grow at the same rate).
+
+
+//symbols used are x and n 
+//Since , factorial can overflow and cause error , i made a function np_safe_factorial()to prevent this
+
+//common complexxity list called BASIS
+// dictionary called ALGO_EXAMPLES that stores which algorithms belong to each complexity type.
+
+///to maintain validity of input
+I created the function safe_parse().
+It takes the user’s input (like "n**2 + log(n)") and converts it into an actual SymPy mathematical expression(for calculation).
+It uses parse_expr() with some transformations so that even if the user types 2n instead of 2*n, it still works.
+I also created an ALLOWED_NAMES dictionary so that only safe functions (like log, sqrt, exp, etc.) c
+This ensures that input is mathematically correct before ding any analysis 
+
+After parsing, I used SymPy’s lambdify() function to turn the symbolic expression into a numeric one.
+This allows me to calculate f(n) for multiple values and also plot it.
+
+///For inputs and texts I used(LAYOUT)
+st.text.input()--> or typing the user function
+st.slider()--> for controlling values of n 
+st.write()-for texts 
+st.markdown()-for texts
+st.expander- for texts
+
+////working 
+step-1 user types a function (n)
+step-2 Visualizer parses it saely and convert it into a symbolic math form
+step-3 convert it into a numeric function
+step-4 compare it against all g(n) basis function
+step-5 findwhich one matches the growth rate 
+step-6 show the classification, examples and plot both f(n),g(n)
